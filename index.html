@@ -3,124 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muhammad Askani - Computer Science student and web developer portfolio">
   <title>Muhammad Askani | Resume</title>
+  <meta name="description" content="Muhammad Askani - Computer Science student and web developer portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Askani | Web Developer">
+  <meta property="og:description" content="Computer Science student in Karachi building web applications with PHP, Laravel and JavaScript.">
+  <meta name="theme-color" content="#0c1d30">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before the first paint so the page does not flash
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="#home">Askani<span>.</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <a class="navbar-brand" href="#home">Askani<span>.</span></a>
+    <div class="d-flex align-items-center gap-2 order-lg-2 ms-lg-3">
+      <button class="icon-btn" type="button" id="themeButton" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    </div>
     <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
         <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
     </div>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </nav>
 
 <header id="home" class="hero">
   <div class="container">
-    <div class="row align-items-center min-vh-100">
-      <div class="col-lg-8">
-        <p class="eyebrow">COMPUTER SCIENCE STUDENT</p>
-        <h1>Hi, I'm <span>Muhammad Askani</span></h1>
-        <h2>Aspiring Web Developer</h2>
-        <p class="lead mt-4">I build practical web applications and enjoy learning technologies that solve real problems. My current focus is PHP, Laravel, JavaScript and responsive frontend development.</p>
-        <a class="btn btn-accent mt-3 me-2" href="#projects">View Projects</a>
-        <a class="btn btn-outline-light mt-3" href="#contact">Contact Me</a>
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <h1>Muhammad Askani</h1>
+        <p class="hero-role">Computer Science student and aspiring web developer</p>
+        <p class="hero-lead">I build practical web applications and enjoy learning technologies that solve real problems. My current focus is PHP, Laravel, JavaScript and responsive frontend development.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#projects">View projects</a>
+          <button class="btn btn-ghost" type="button" id="printButton">Save resume as PDF</button>
+        </div>
       </div>
-      <div class="col-lg-4 text-center mt-5 mt-lg-0">
-        <div class="avatar">MA</div>
-        <p class="small text-white-50 mt-3">Curious learner • Problem solver • Developer</p>
+      <div class="col-lg-5">
+        <div class="editor" aria-hidden="true">
+          <div class="editor-bar"><i></i><i></i><i></i><span>Developer.php</span></div>
+<pre><code><span class="k">class</span> <span class="t">Developer</span>
+{
+  <span class="k">public</span> <span class="v">$name</span> = <span class="s">'Muhammad Askani'</span>;
+  <span class="k">public</span> <span class="v">$city</span> = <span class="s">'Karachi'</span>;
+
+  <span class="k">public function</span> <span class="f">learning</span>()
+  {
+    <span class="k">return</span> [
+      <span class="s">'PHP'</span>,
+      <span class="s">'Laravel'</span>,
+      <span class="s">'JavaScript'</span>,
+    ];
+  }
+}<b class="caret"></b></code></pre>
+        </div>
       </div>
     </div>
+    <dl class="facts">
+      <div><dt>Studying at</dt><dd>Iqra University</dd></div>
+      <div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
+      <div><dt>Focused on</dt><dd>PHP and Laravel</dd></div>
+      <div><dt>Open to</dt><dd>Entry-level web roles</dd></div>
+    </dl>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section id="about" class="section">
-  <div class="container narrow">
-    <p class="eyebrow">INTRODUCTION</p><h2 class="section-title">About Me</h2>
-    <p>I am a Computer Science student at Iqra University with an interest in web development and software engineering. I have practiced building CRUD applications, authentication flows and responsive user interfaces. I am continuously improving my programming, database and problem-solving skills through coursework and personal projects.</p>
+  <div class="container">
+    <div class="row gy-3">
+      <div class="col-lg-4"><h2 class="section-title">About me</h2></div>
+      <div class="col-lg-8 reveal">
+        <p class="about-lead">I am a Computer Science student at Iqra University with an interest in web development and software engineering.</p>
+        <p class="muted">I have practiced building CRUD applications, authentication flows and responsive user interfaces. I am continuously improving my programming, database and problem-solving skills through coursework and personal projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Technical skills</h2>
+      <button class="btn btn-line" type="button" id="skillButton" aria-pressed="false">Highlight my current focus</button>
+    </div>
+    <div class="row g-4" id="skillList">
+      <div class="col-md-4 reveal"><div class="skill-group">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+        <h3>Frontend</h3>
+        <ul><li>HTML5 &amp; CSS3</li><li data-focus>JavaScript</li><li>Bootstrap 5</li><li>React</li></ul>
+      </div></div>
+      <div class="col-md-4 reveal"><div class="skill-group">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01"/></svg>
+        <h3>Backend</h3>
+        <ul><li data-focus>PHP</li><li data-focus>Laravel</li><li>Python</li></ul>
+      </div></div>
+      <div class="col-md-4 reveal"><div class="skill-group">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg>
+        <h3>Data and tools</h3>
+        <ul><li>SQL / DBMS</li><li>Git &amp; GitHub</li></ul>
+      </div></div>
+    </div>
+    <p id="skillMessage" class="skill-message" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+
+    <article class="project project-feature reveal">
+      <div class="scene scene-water" aria-hidden="true">
+        <svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice">
+          <g class="streets"><path d="M-10 70H570M-10 170H570M-10 270H570M90-10V350M230-10V350M370-10V350M490-10V350"/></g>
+          <path class="route" d="M90 270H230V170H370V70H490"/>
+          <circle class="stop" cx="90" cy="270" r="9"/>
+          <g class="pin" transform="translate(490 70)"><path d="M0 0c-16-20-22-28-22-39a22 22 0 1 1 44 0C22-28 16-20 0 0Z"/><path class="drop" d="M0-53c7 9 9 12 9 16a9 9 0 0 1-18 0c0-4 2-7 9-16Z"/></g>
+          <g class="tanker" transform="translate(252 126)"><rect x="0" y="0" width="70" height="32" rx="16"/><path class="cab" d="M74 6h15l11 13v13H74Z"/><path class="band" d="M23 0v32M47 0v32"/><circle cx="19" cy="36" r="8"/><circle cx="53" cy="36" r="8"/><circle cx="87" cy="36" r="8"/></g>
+        </svg>
+      </div>
+      <div class="project-body">
+        <h3>PaaniLink</h3>
+        <p>A frontend concept for a water tanker booking and dispatch system, developed with HTML, CSS, JavaScript and Bootstrap 5.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul>
+      </div>
+    </article>
+
+    <div class="row g-4 mt-0">
+      <div class="col-md-6 reveal"><article class="project">
+        <div class="scene scene-grades" aria-hidden="true">
+          <svg viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice">
+            <rect class="sheet" x="70" y="34" width="340" height="230" rx="12"/>
+            <g class="rows"><path d="M70 78H410M70 122H410M70 166H410"/></g>
+            <g class="names"><path d="M94 56h70M94 100h96M94 144h78M94 188h88"/></g>
+            <g class="bars"><path d="M226 56h84M226 100h112M226 144h64M226 188h98"/></g>
+            <g class="letters"><text x="374" y="63">B</text><text x="374" y="107">A</text><text x="374" y="151">C</text><text x="374" y="195">B</text></g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3>Student Grade Management</h3>
+          <p>A programming project for managing student records and grades using structured data and basic application logic.</p>
+          <ul class="tags"><li>Python</li><li>OOP</li></ul>
+        </div>
+      </article></div>
+      <div class="col-md-6 reveal"><article class="project">
+        <div class="scene scene-health" aria-hidden="true">
+          <svg viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice">
+            <g class="grid"><path d="M0 55H480M0 110H480M0 165H480"/></g>
+            <path class="pulse" d="M-10 120H110l16-26 18 26h34l14 22 24-104 26 134 18-52h44l18-24 20 24h158"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3>Health &amp; Wellness Analysis</h3>
+          <p>A data analysis project exploring health indicators and summary statistics with tabular data and visualizations.</p>
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li></ul>
+        </div>
+      </article></div>
+    </div>
   </div>
 </section>
 
 <section id="education" class="section section-alt">
-  <div class="container narrow">
-    <p class="eyebrow">ACADEMIC BACKGROUND</p><h2 class="section-title">Education</h2>
-    <div class="timeline-card">
-      <h3>Bachelor of Science in Computer Science</h3>
-      <p class="muted mb-1">Iqra University</p>
-      <p class="mb-0">Undergraduate student — coursework includes programming, databases, operating systems, networking and software engineering.</p>
-    </div>
-  </div>
-</section>
-
-<section id="skills" class="section">
   <div class="container">
-    <p class="eyebrow">WHAT I WORK WITH</p><h2 class="section-title">Technical Skills</h2>
-    <div class="row g-3" id="skillList">
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">HTML5 & CSS3</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">JavaScript</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">Bootstrap 5</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">PHP</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">Laravel</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">React</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">Python</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">SQL / DBMS</div></div>
-      <div class="col-6 col-md-4 col-lg-3"><div class="skill">Git & GitHub</div></div>
+    <div class="row gy-4">
+      <div class="col-lg-4"><h2 class="section-title">Education and practice</h2></div>
+      <div class="col-lg-8">
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p class="place">Iqra University, undergraduate student</p>
+            <p>Coursework includes programming, databases, operating systems, networking and software engineering.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <h3>Academic and personal development</h3>
+            <p class="place">Independent practice</p>
+            <p>Building practical experience through university assignments, coding exercises and independent web development practice.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <button class="btn btn-accent mt-4" id="skillButton">Show learning focus</button>
-    <p id="skillMessage" class="mt-3 fw-semibold" aria-live="polite"></p>
   </div>
 </section>
 
-<section id="projects" class="section section-alt">
+<section id="contact" class="section contact">
   <div class="container">
-    <p class="eyebrow">SELECTED ACADEMIC WORK</p><h2 class="section-title">Projects</h2>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-4"><article class="project-card"><span class="project-no">01</span><h3>PaaniLink</h3><p>A frontend concept for a water tanker booking and dispatch system, developed with HTML, CSS, JavaScript and Bootstrap 5.</p><p class="tags">HTML • CSS • JavaScript • Bootstrap</p></article></div>
-      <div class="col-md-6 col-lg-4"><article class="project-card"><span class="project-no">02</span><h3>Student Grade Management</h3><p>A programming project for managing student records and grades using structured data and basic application logic.</p><p class="tags">Python • OOP</p></article></div>
-      <div class="col-md-6 col-lg-4"><article class="project-card"><span class="project-no">03</span><h3>Health & Wellness Analysis</h3><p>A data analysis project exploring health indicators and summary statistics with tabular data and visualizations.</p><p class="tags">Python • Pandas • NumPy</p></article></div>
+    <div class="row gy-4 align-items-end">
+      <div class="col-lg-7">
+        <h2 class="section-title">Let's work together</h2>
+        <p class="contact-lead">I'm open to learning opportunities, academic collaboration and entry-level web development opportunities.</p>
+      </div>
+      <div class="col-lg-5">
+        <!-- Email, phone, GitHub and LinkedIn are filled in from CONTACT in script.js -->
+        <ul class="contact-list" id="contactList">
+          <li><span>Location</span><strong>Karachi, Pakistan</strong></li>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="experience" class="section">
-  <div class="container narrow">
-    <p class="eyebrow">PROFESSIONAL EXPERIENCE</p><h2 class="section-title">Experience</h2>
-    <div class="timeline-card"><h3>Academic & Personal Development</h3><p class="mb-0">Currently building practical experience through university assignments, coding exercises and independent web development practice. No formal employment experience has been listed.</p></div>
-  </div>
-</section>
-
-<section id="certifications" class="section section-alt">
-  <div class="container narrow">
-    <p class="eyebrow">CONTINUOUS LEARNING</p><h2 class="section-title">Certifications & Achievements</h2>
-    <p>Formal certifications and awards have not yet been provided. This section can be updated when verified certificates or achievements are available.</p>
-  </div>
-</section>
-
-<section id="contact" class="section contact-section">
-  <div class="container narrow">
-    <p class="eyebrow">GET IN TOUCH</p><h2 class="section-title">Contact</h2>
-    <p>I'm open to learning opportunities, academic collaboration and entry-level web development opportunities.</p>
-    <div class="contact-lines">
-      <p><strong>Email:</strong> <a href="mailto:your.email@example.com">Add your email address</a></p>
-      <p><strong>Location:</strong> Karachi, Pakistan</p>
-      <p><strong>GitHub:</strong> <a href="https://github.com/your-username" target="_blank" rel="noopener">Add your GitHub profile</a></p>
-    </div>
-    <p class="small text-secondary mt-4">Please replace the example email and GitHub username with your active accounts before publishing.</p>
   </div>
 </section>
 </main>
-<footer class="footer"><div class="container d-flex flex-column flex-md-row justify-content-between"><span>© <span id="year"></span> Muhammad Askani</span><span>Designed and developed with HTML, CSS & JavaScript</span></div></footer>
+
+<footer class="footer">
+  <div class="container d-flex justify-content-between align-items-center gap-3">
+    <span>© <span id="year"></span> Muhammad Askani</span>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 </body>
